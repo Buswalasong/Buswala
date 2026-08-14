@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusWala.com - Purane Gaane, Sunehri Yaadein</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f6efe2;
+  color:#281d16;
+}
+header{
+  background:#1d1511;
+  color:white;
+  padding:18px 6%;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+.nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.logo{
+  font:700 28px Georgia,serif;
+  color:#d0a247;
+}
+.logo span{color:white}
+nav a{
+  color:white;
+  text-decoration:none;
+  margin-left:22px;
+}
+.hero{
+  background:linear-gradient(135deg,#241914,#7b3825);
+  color:white;
+  padding:80px 7%;
+}
+.hero h1{
+  font:700 55px Georgia,serif;
+  margin:15px 0;
+}
+.hero p{
+  max-width:650px;
+  line-height:1.7;
+  color:#eadbc9;
+}
+.btn{
+  padding:13px 20px;
+  border:0;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+.primary{background:#f4cf78}
+.secondary{
+  background:#ffffff18;
+  color:white;
+  border:1px solid #ffffff55;
+}
+.search{
+  max-width:900px;
+  margin:-28px auto 40px;
+  padding:10px;
+  background:white;
+  border-radius:15px;
+  box-shadow:0 8px 30px #0002;
+  display:flex;
+}
+.search input{
+  flex:1;
+  border:0;
+  outline:0;
+  padding:14px;
+  font-size:16px;
+}
+.search button{
+  background:#a64027;
+  color:white;
+  border:0;
+  padding:0 25px;
+  border-radius:10px;
+}
+.container{
+  max-width:1150px;
+  margin:auto;
+  padding:0 20px;
+}
+section{margin-bottom:55px}
+h2{
+  font:700 32px Georgia,serif;
+}
+.filters{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.filter{
+  padding:9px 15px;
+  border-radius:20px;
+  border:1px solid #dfceb3;
+  background:#fffaf1;
+  cursor:pointer;
+}
+.filter.active,.filter:hover{
+  background:#a64027;
+  color:white;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+  margin-top:20px;
+}
+.card{
+  background:#fffaf1;
+  border:1px solid #e5d7c0;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 5px 18px #0000000d;
+}
+.cover{
+  height:150px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#713421,#d0a247);
+}
+.record{
+  width:75px;
+  height:75px;
+  border-radius:50%;
+  background:#17110e;
+  border:8px solid #30241e;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#d0a247;
+  font-size:25px;
+}
+.card-body{padding:15px}
+.card-title{font-weight:bold;font-size:17px}
+.meta{
+  color:#75675a;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:5px;
+}
+.play{
+  margin-top:12px;
+  width:100%;
+  padding:10px;
+  border:0;
+  border-radius:8px;
+  background:#1d1511;
+  color:white;
+  cursor:pointer;
+}
+.singers{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:12px;
+}
+.singer{
+  background:white;
+  border:1px solid #e5d7c0;
+  border-radius:15px;
+  padding:18px 5px;
+  text-align:center;
+  cursor:pointer;
+}
+.avatar{
+  width:60px;
+  height:60px;
+  margin:auto auto 10px;
+  border-radius:50%;
+  background:#ead9bd;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:25px;
+}
+.decades{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.decade{
+  background:#1d1511;
+  color:white;
+  padding:25px 10px;
+  text-align:center;
+  border-radius:15px;
+  cursor:pointer;
+}
+.decade strong{
+  display:block;
+  color:#d0a247;
+  font:700 30px Georgia,serif;
+}
+.player{
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  background:#1d1511;
+  color:white;
+  padding:12px;
+  z-index:20;
+}
+.player-inner{
+  max-width:1100px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+.player button{
+  border:0;
+  border-radius:50%;
+  width:40px;
+  height:40px;
+  cursor:pointer;
+}
+#play{
+  background:#f4cf78;
+}
+footer{
+  background:#17100d;
+  color:#d8c8b7;
+  padding:40px 7% 90px;
+}
+@media(max-width:900px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .singers{grid-template-columns:repeat(3,1fr)}
+  .decades{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  nav{display:none}
+  .hero h1{font-size:42px}
+  .grid{grid-template-columns:1fr 1fr;gap:10px}
+  .singers{grid-template-columns:repeat(2,1fr)}
+  .decades{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+  <div class="logo">BusWala<span>.com</span></div>
+  <nav>
+    <a href="#songs">Songs</a>
+    <a href="#singers">Singers</a>
+    <a href="#decades">Decades</a>
+    <a href="#about">About</a>
+  </nav>
+</div>
+</header>
+
+<section class="hero">
+  <h1>Purane Gaane,<br>Sunehri Yaadein ❤️</h1>
+  <p>
+    Hindi cinema ke evergreen songs ko discover kijiye.
+    Singer, decade aur mood ke according apne favourite
+    gaane dhoondhiye.
+  </p>
+
+  <button class="btn primary" onclick="document.getElementById('songs').scrollIntoView()">
+    🎵 Explore Songs
+  </button>
+</section>
+
+<div class="container">
+<div class="search">
+  <input id="search" placeholder="Search song, singer, movie..." oninput="showSongs()">
+  <button onclick="showSongs()">Search</button>
+</div>
+</div>
+
+<main class="container">
+
+<section id="songs">
+<h2>🎵 Popular Songs</h2>
+
+<div class="filters">
+<button class="filter active" onclick="filterDecade('All',this)">All</button>
+<button class="filter" onclick="filterDecade('1950s',this)">1950s</button>
+<button class="filter" onclick="filterDecade('1960s',this)">1960s</button>
+<button class="filter" onclick="filterDecade('1970s',this)">1970s</button>
+<button class="filter" onclick="filterDecade('1980s',this)">1980s</button>
+<button class="filter" onclick="filterDecade('1990s',this)">1990s</button>
+</div>
+
+<div class="grid" id="songGrid"></div>
+</section>
+
+<section id="singers">
+<h2>🎤 Popular Singers</h2>
+<div class="singers" id="singerGrid"></div>
+</section>
+
+<section id="decades">
+<h2>📅 Browse By Decade</h2>
+
+<div class="decades">
+<div class="decade" onclick="filterDecade('1950s')">
+<strong>50s</strong>Golden Classics
+</div>
+
+<div class="decade" onclick="filterDecade('1960s')">
+<strong>60s</strong>Timeless Melodies
+</div>
+
+<div class="decade" onclick="filterDecade('1970s')">
+<strong>70s</strong>Evergreen Hits
+</div>
+
+<div class="decade" onclick="filterDecade('1980s')">
+<strong>80s</strong>Retro Vibes
+</div>
+
+<div class="decade" onclick="filterDecade('1990s')">
+<strong>90s</strong>Nostalgic Hits
+</div>
+</div>
+</section>
+
+<section id="about">
+<h2>About BusWala.com</h2>
+<p>
+BusWala.com ek retro Hindi music catalogue concept hai,
+jiska purpose purane Hindi songs aur unse judi yaadon ko
+ek beautiful platform par organize karna hai.
+</p>
+
+<p>
+⚠️ Actual copyrighted recordings ko stream/host karne ke
+liye appropriate rights ya licences zaroori honge.
+</p>
+</section>
+
+</main>
+
+<div class="player">
+<div class="player-inner">
+  <div style="flex:1">
+    <b id="now">Select a song</b><br>
+    <small id="artist">BusWala.com</small>
+  </div>
+
+  <button onclick="previous()">⏮</button>
+  <button id="play" onclick="togglePlay()">▶</button>
+  <button onclick="next()">⏭</button>
+</div>
+</div>
+
+<footer>
+<h3>BusWala.com</h3>
+<p>Purane Gaane, Sunehri Yaadein.</p>
+</footer>
+
+<script>
+
+const songs=[
+{
+title:"Pal Pal Dil Ke Paas",
+singer:"Kishore Kumar",
+movie:"Blackmail",
+year:1973,
+decade:"1970s"
+},
+{
+title:"Ajeeb Dastan Hai Yeh",
+singer:"Lata Mangeshkar",
+movie:"Dil Apna Aur Preet Parai",
+year:1960,
+decade:"1960s"
+},
+{
+title:"Yeh Dosti",
+singer:"Kishore Kumar",
+movie:"Sholay",
+year:1975,
+decade:"1970s"
+},
+{
+title:"Mere Sapno Ki Rani",
+singer:"Kishore Kumar",
+movie:"Aradhana",
+year:1969,
+decade:"1960s"
+},
+{
+title:"Lag Ja Gale",
+singer:"Lata Mangeshkar",
+movie:"Woh Kaun Thi?",
+year:1964,
+decade:"1960s"
+},
+{
+title:"Chura Liya Hai Tumne",
+singer:"Asha Bhosle",
+movie:"Yaadon Ki Baaraat",
+year:1973,
+decade:"1970s"
+},
+{
+title:"Zindagi Ek Safar Hai Suhana",
+singer:"Kishore Kumar",
+movie:"Andaz",
+year:1971,
+decade:"1970s"
+},
+{
+title:"Abhi Na Jao Chhod Kar",
+singer:"Mohammed Rafi",
+movie:"Hum Dono",
+year:1961,
+decade:"1960s"
+},
+{
+title:"Kahin Door Jab Din Dhal Jaye",
+singer:"Mukesh",
+movie:"Anand",
+year:1971,
+decade:"1970s"
+},
+{
+title:"Neele Neele Ambar Par",
+singer:"Kalyanji-Anandji",
+movie:"Kalakaar",
+year:1983,
+decade:"1980s"
+},
+{
+title:"Pehla Nasha",
+singer:"Udit Narayan",
+movie:"Jo Jeeta Wohi Sikandar",
+year:1992,
+decade:"1990s"
+}
+];
+
+let selectedDecade="All";
+let current=-1;
+let playing=false;
+
+function showSongs(){
+
+let q=document.getElementById("search").value.toLowerCase();
+
+let list=songs.filter(s=>{
+
+let text=(s.title+" "+s.singer+" "+s.movie+" "+s.year).toLowerCase();
+
+return (selectedDecade==="All" || s.decade===selectedDecade)
+&& text.includes(q);
+
+});
+
+let grid=document.getElementById("songGrid");
+
+grid.innerHTML="";
+
+if(list.length===0){
+grid.innerHTML="<p>No songs found.</p>";
+return;
+}
+
+list.forEach(song=>{
+
+let index=songs.indexOf(song);
+
+grid.innerHTML+=`
+
+<div class="card">
+
+<div class="cover">
+<div class="record">♪</div>
+</div>
+
+<div class="card-body">
+
+<div class="card-title">
+${song.title}
+</div>
+
+<div class="meta">
+${song.singer}<br>
+${song.movie} • ${song.year}<br>
+${song.decade}
+</div>
+
+<button class="play" onclick="playSong(${index})">
+▶ Play
+</button>
+
+</div>
+</div>
+
+`;
+
+});
+
+}
+
+function filterDecade(decade,button){
+
+selectedDecade=decade;
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+if(button) button.classList.add("active");
+
+showSongs();
+
+document.getElementById("songs")
+.scrollIntoView({behavior:"smooth"});
+
+}
+
+function playSong(index){
+
+current=index;
+
+document.getElementById("now").textContent=songs[index].title;
+
+document.getElementById("artist").textContent=
+songs[index].singer+" • "+songs[index].movie;
+
+playing=true;
+
+document.getElementById("play").textContent="❚❚";
+
+}
+
+function togglePlay(){
+
+if(current===-1){
+
+playSong(0);
+return;
+
+}
+
+playing=!playing;
+
+document.getElementById("play").textContent=
+playing?"❚❚":"▶";
+
+}
+
+function next(){
+
+if(current===-1){
+playSong(0);
+return;
+}
+
+current=(current+1)%songs.length;
+playSong(current);
+
+}
+
+function previous(){
+
+if(current===-1){
+playSong(0);
+return;
+}
+
+current=(current-1+songs.length)%songs.length;
+playSong(current);
+
+}
+
+const singers=[
+"Kishore Kumar",
+"Lata Mangeshkar",
+"Mohammed Rafi",
+"Asha Bhosle",
+"Mukesh",
+"Manna Dey"
+];
+
+singers.forEach(name=>{
+
+document.getElementById("singerGrid").innerHTML+=`
+
+<div class="singer"
+onclick="document.getElementById('search').value='${name}';showSongs()">
+
+<div class="avatar">🎤</div>
+<b>${name}</b>
+
+</div>
+
+`;
+
+});
+
+showSongs();
+
+</script>
+
+</body>
+</html>
